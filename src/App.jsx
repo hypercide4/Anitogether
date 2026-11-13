@@ -20,6 +20,7 @@ function App() {
   const [showChat, setShowChat] = useState(false);
   const [selectedId, setSelectedId] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [showVideo, setShowVideo] = useState(false);
   const [isBuffering, setIsBuffering] = useState(false); // still didn't implement this feature
   const MALidRef = useRef(0);
   const epNumRef = useRef(0);
@@ -33,6 +34,7 @@ function App() {
   });
 
   async function fetchEpisode(selectedId, epNum) {
+    setShowChat(true);
     setLoading(true);
     const payload = await getServer(selectedId, epNum).catch((error) => {
       setLoading(false);
@@ -40,7 +42,7 @@ function App() {
       return;
     });
     setLoading(false);
-    setShowChat(true);
+    setShowVideo(true);
     setUsers([]);
     setUrl(payload.src);
     setSubs(payload.subs);
@@ -76,6 +78,7 @@ function App() {
           selectedId={selectedId}
           fetchEpisode={fetchEpisode}
           loading={loading}
+          showVideo={showVideo}
         />
         <LiveChat
           username={username}

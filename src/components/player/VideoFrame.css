@@ -88,4 +88,9 @@ button {
     border: none;
     border-radius: 0;
   }
+  .loading {
+    width: 100vw;
+    align-self: center;
+    margin: 0 auto;
+  }
 }

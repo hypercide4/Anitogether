@@ -17,7 +17,6 @@
   overflow: hidden;
 }
 .messages {
-  font-size: 1.125em;
   overflow-y: auto;
   flex-grow: 1;
   -ms-overflow-style: none;
@@ -94,6 +93,7 @@
     margin-top: 0;
     min-width: none;
     max-height: 42vw;
+    margin-right: 1em;
   }
   .messages {
     min-height: none;

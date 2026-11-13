@@ -19,6 +19,7 @@ function VideoFrame({
   setEpNum,
   loading,
   fetchEpisode,
+  showVideo,
 }) {
   const hlsRef = useRef(null);
   const [levels, setLevels] = useState([]);
@@ -97,7 +98,7 @@ function VideoFrame({
     }
   }
 
-  if (!loading) {
+  if (!loading && showVideo) {
     return (
       <>
         <div className="video-container">
@@ -158,7 +159,7 @@ function VideoFrame({
         </div>
       </>
     );
-  } else {
+  } else if (loading && !showVideo) {
     return (
       <div>
         <h2 className="loading">currently loading your video..</h2>
