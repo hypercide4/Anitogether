@@ -6,7 +6,6 @@ video::cue {
   color: #ffffff !important;
   background: transparent !important;
   background-color: transparent !important;
-  padding-bottom: 20px;
 
   /* Crunchyroll Shadow Outline Combo */
   text-shadow:
@@ -78,11 +77,11 @@ button {
     cursor: pointer;
   }
 }
-
 @media (min-width: 680px) {
   .video-container {
     max-width: 75%;
   }
+
   video:fullscreen,
   video:-webkit-full-screen {
     border: none;

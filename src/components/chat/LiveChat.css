@@ -45,6 +45,11 @@
   width: fit-content;
   overflow-wrap: anywhere;
   box-sizing: border-box;
+  max-width: 50%;
+}
+
+.message-content img {
+  max-width: 100%;
 }
 
 .chat-input textarea {
@@ -97,5 +102,8 @@
   }
   .messages {
     min-height: none;
+  }
+  .message-content {
+    max-width: 100%;
   }
 }

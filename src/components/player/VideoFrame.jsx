@@ -37,6 +37,32 @@ function VideoFrame({
   });
 
   useEffect(() => {
+    if (!videoRef.current) return;
+    const video = videoRef.current;
+
+    const adjustCuePosition = (event) => {
+      const track = event.target;
+      if (!track.activeCues) return;
+
+      for (let i = 0; i < track.activeCues.length; i++) {
+        const cue = track.activeCues[i];
+        cue.line = -3;
+      }
+    };
+
+    const tracks = Array.from(video.textTracks);
+    tracks.forEach((track) => {
+      track.addEventListener("cuechange", adjustCuePosition);
+    });
+
+    return () => {
+      tracks.forEach((track) => {
+        track.removeEventListener("cuechange", adjustCuePosition);
+      });
+    };
+  }, [subs]);
+
+  useEffect(() => {
     const video = videoRef.current;
 
     if (!src || !video) return;
@@ -153,6 +179,29 @@ function VideoFrame({
                 className="option-change-episode"
               >
                 Next
+              </button>
+              <button
+                onClick={() => {
+                  videoRef.current.currentTime = Math.max(
+                    0,
+                    videoRef.current.currentTime - 15,
+                  );
+                }}
+                className="option-change-episode"
+              >
+                ◀ 15
+              </button>
+              <button
+                onClick={() => {
+                  if (!videoRef || isNaN(videoRef.current.duration)) return;
+                  videoRef.current.currentTime = Math.min(
+                    videoRef.current.duration,
+                    videoRef.current.currentTime + 17,
+                  );
+                }}
+                className="option-change-episode"
+              >
+                15 ▶
               </button>
             </div>
           )}
